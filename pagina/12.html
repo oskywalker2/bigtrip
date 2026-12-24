@@ -130,6 +130,15 @@ mostrarCita();
    miniaturas, contador y progreso, autoplay opt-in pausable, teclado y
    lightbox a pantalla completa compartido. Varias galerías por página. */
 (function () {
+  /* Si una foto grande _b faltara en el servidor, caer a la miniatura _m
+     en vez de mostrar el icono roto (pasó con 447 _b no subidas). */
+  document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (img && img.tagName === 'IMG' && img.src.indexOf('_b.') > -1 &&
+        img.closest('.ss-slide')) {
+      img.src = img.src.replace('_b.', '_m.');
+    }
+  }, true);
   var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* lightbox único para todas las galerías de la página */
   var lb = document.createElement('div');
